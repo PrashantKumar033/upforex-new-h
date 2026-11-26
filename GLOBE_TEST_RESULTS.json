@@ -1,0 +1,67 @@
+{
+  "method": "Chromium offline document using identical local HTML/CSS/JS and base64-encoded assets; direct file navigation blocked by administrator",
+  "unchanged_anchor_references": 153,
+  "footer_markup_unchanged": true,
+  "app_js_and_text_reveal_unchanged": true,
+  "viewports": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "artWidth": 1672,
+      "artHeight": 941,
+      "heroHeight": 702,
+      "missingImages": [],
+      "errors": [],
+      "parallaxValues": [
+        "-7.523850341561537px",
+        "9.572819816135254px"
+      ]
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "artWidth": 1020,
+      "artHeight": 941,
+      "heroHeight": 796,
+      "missingImages": [],
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "artWidth": 1672,
+      "artHeight": 941,
+      "heroHeight": 647,
+      "missingImages": [],
+      "errors": []
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "artWidth": 1672,
+      "artHeight": 941,
+      "heroHeight": 655,
+      "missingImages": [],
+      "errors": []
+    },
+    {
+      "width": 360,
+      "scrollWidth": 360,
+      "artWidth": 1020,
+      "artHeight": 941,
+      "heroHeight": 783,
+      "missingImages": [],
+      "errors": []
+    },
+    {
+      "width": 1730,
+      "scrollWidth": 1730,
+      "artWidth": 1672,
+      "artHeight": 941,
+      "heroHeight": 761,
+      "missingImages": [],
+      "errors": []
+    }
+  ],
+  "scope": "Hero replacement smoke test; prior feature tests retained as historical baseline."
+}
