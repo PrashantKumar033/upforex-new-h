@@ -1,0 +1,100 @@
+{
+  "edition": "UPFOREX Horizon — Cinematic Edition",
+  "date": "2026-11-27",
+  "method": "Browser checks on the local managed preview using the available Chromium browser; static preservation checks on original ZIP source. Responsive small views used same-origin preview frames.",
+  "source_preservation": {
+    "original_anchor_destinations": 153,
+    "header_markup_exact": true,
+    "footer_markup_exact": true,
+    "footer_navigation_links": 24,
+    "footer_social_links": 4,
+    "main_sections": 11,
+    "original_assets_unchanged": 25,
+    "original_runtime_files_unchanged": [
+      "styles.css",
+      "app.js",
+      "text-reveal.js",
+      "footer.css",
+      "text-reveal.css",
+      "premiere.css"
+    ],
+    "main_differences": "Two inserted whitespace separators for mobile heading word boundaries only."
+  },
+  "intro_checks": {
+    "fresh_tab_automatic_intro": "observed",
+    "logo_visible_and_measured_docking_animation": "observed",
+    "normal_completion": "passed",
+    "replay": "passed",
+    "skip": "passed",
+    "escape": "passed",
+    "tab_focus_containment": "passed",
+    "skip_focus_target": "hero-title",
+    "replay_completion_focus_target": "replay-intro",
+    "page_inert_restored": "passed",
+    "body_overflow_restored": "passed",
+    "header_logo_opacity_restored": "passed",
+    "pause_disables_replay": "passed",
+    "resume_enables_replay": "passed",
+    "resize_during_intro_cleanup": "passed",
+    "same_tab_reload_bypasses_intro": "passed",
+    "deep_link_reaches_section_without_overlay": "passed",
+    "cleanup_watchdog": "statically reviewed"
+  },
+  "responsive_checks": [
+    {
+      "viewport_width": 360,
+      "layout_client_width": 345,
+      "horizontal_overflow": false,
+      "replay_pause_gap_px": 8
+    },
+    {
+      "viewport_width": 390,
+      "layout_client_width": 375,
+      "horizontal_overflow": false
+    },
+    {
+      "viewport_width": 768,
+      "layout_client_width": 753,
+      "horizontal_overflow": false
+    },
+    {
+      "viewport_width": 1363,
+      "layout_client_width": 1348,
+      "horizontal_overflow": false
+    }
+  ],
+  "interaction_checks": {
+    "mobile_menu_open_close_escape": "passed",
+    "tablet_menu_native_click_escape": "passed",
+    "desktop_dropdown_disclosure": "passed",
+    "arrowless_desktop_menu_style": "visually verified",
+    "hover_handlers": "original source preserved and statically reviewed",
+    "hero_pointer_css_variables": "observed changing after pointer input",
+    "chart_market_period_combinations": 24,
+    "chart_candle_count_per_combination": 44,
+    "chart_keyboard_readout_and_escape": "passed",
+    "review_next": "passed",
+    "scroll_text_targets": 47,
+    "representative_text_reveal_state": "pending to done, opacity 1",
+    "toolkit_learning_blogs_reviews_footer": "visually reviewed"
+  },
+  "fallback_checks": {
+    "reduced_motion_code_path": "passed in isolated matchMedia test fixture; no operating-system preference emulation claim",
+    "no_web_animations_api": "passed in isolated fixture",
+    "no_application_scripts": "content remains visible; intro and replay hidden in isolated fixture"
+  },
+  "final_single_file_checks": {
+    "browser_opened": true,
+    "external_runtime_asset_references": 0,
+    "image_elements": 21,
+    "broken_loaded_images": 0,
+    "application_console_errors": 0,
+    "browser_extension_errors": "excluded from application error count"
+  },
+  "limits": [
+    "No Safari, Firefox or physical device test in this environment.",
+    "Existing external destination hrefs were preserved, not independently revalidated.",
+    "No production Angular build, router integration or live deployment.",
+    "Charts/ticker are illustrative; article and review source snapshots are retained."
+  ]
+}

@@ -1,0 +1,145 @@
+/* Only the cinematic entrance and its replay control are new.
+   The approved Horizon Globe layout keeps its original styles. */
+#uf-home .cinema-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  touch-action: none;
+  isolation: isolate;
+  background: #080e15;
+}
+#uf-home .cinema-intro[hidden] { display: none !important; }
+#uf-home .cinema-intro canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#uf-home .intro-flare {
+  position: absolute;
+  top: 47%;
+  left: -20%;
+  right: -20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #17aaff, #e2ffce, #3cff19, transparent);
+  box-shadow: 0 0 35px 7px #5dff8066;
+  transform: scaleX(0);
+  pointer-events: none;
+  animation: cinematic-flare 1.2s cubic-bezier(.16,1,.3,1) both;
+}
+#uf-home .intro-brand {
+  position: relative;
+  width: min(380px, 65vw, 48vh);
+  transform-origin: center;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+#uf-home .intro-brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 30px #3cff1930);
+}
+#uf-home .intro-caption {
+  position: absolute;
+  top: calc(50% + min(150px, 24vw, 19vh));
+  left: 50%;
+  width: min(320px, 80vw);
+  transform: translateX(-50%);
+  color: #b6d9c3;
+  text-align: center;
+  font: 600 10px/1.5 ui-monospace, monospace;
+  letter-spacing: .13em;
+  pointer-events: none;
+}
+#uf-home .intro-progress {
+  height: 2px;
+  overflow: hidden;
+  margin-top: 17px;
+  border-radius: 5px;
+  background: #335244;
+}
+#uf-home .intro-progress i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #4454a1, #3cff19);
+  transform-origin: left;
+  animation: cinematic-progress 1.5s linear both;
+}
+#uf-home #skip-intro {
+  position: absolute;
+  right: max(25px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid #99ce9a60;
+  border-radius: 50px;
+  background: #0f241e;
+  color: #e7fae8;
+  font-size: 12px;
+  cursor: pointer;
+}
+#uf-home #skip-intro:hover { background: #173a2c; border-color: #9ce9a6; }
+#uf-home #skip-intro:focus-visible,
+#uf-home .replay-intro:focus-visible { outline: 2px solid #adff9e; outline-offset: 4px; }
+#uf-home .replay-intro {
+  position: fixed;
+  right: 164px;
+  bottom: 16px;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  padding: 0;
+  border: 1px solid #5c7468;
+  border-radius: 50%;
+  background: #101e1c;
+  color: #caffc8;
+  box-shadow: 0 5px 22px #0003;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+#uf-home .replay-intro:hover:not(:disabled) { background: #1d392b; border-color: #a1ef9b; }
+#uf-home .replay-intro[hidden] { display: none !important; }
+#uf-home .replay-intro:disabled { opacity: .5; cursor: default; }
+#uf-home.intro-running .motion-toggle,
+#uf-home.intro-running .replay-intro { visibility: hidden; }
+
+/* Hold, then release the original Premiere hero animations during the glide.
+   Removing these classes always leaves a fully readable baseline page. */
+#uf-home.intro-running:not(.intro-hero-go) .hero-copy h1 span,
+#uf-home.intro-running:not(.intro-hero-go) .hero-copy .hero-kicker,
+#uf-home.intro-running:not(.intro-hero-go) .hero-copy > p,
+#uf-home.intro-running:not(.intro-hero-go) .hero-copy .hero-actions,
+#uf-home.intro-running:not(.intro-hero-go) .hero-copy .hero-facts,
+#uf-home.intro-running:not(.intro-hero-go) .hero-copy .risk-note,
+#uf-home.intro-running:not(.intro-hero-go) .hero-overlay {
+  animation: none !important;
+  opacity: 0;
+}
+#uf-home.intro-running:not(.intro-hero-go) .globe-art img,
+#uf-home.intro-running:not(.intro-hero-go) .hero-entrance-sweep { animation: none !important; }
+
+@keyframes cinematic-flare {
+  0% { transform: scaleX(0); opacity: 0; }
+  40% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1.2); opacity: 0; }
+}
+@keyframes cinematic-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 600px) {
+  #uf-home .replay-intro { right: 56px; bottom: 10px; width: 40px; height: 40px; }
+  #uf-home #skip-intro { right: 16px; bottom: max(18px, env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #uf-home .cinema-intro { display: none !important; }
+  #uf-home .replay-intro { transition: none; }
+}
